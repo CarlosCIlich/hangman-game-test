@@ -15,11 +15,20 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
 
+import javafx.scene.media.MediaView;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class HangmanController {
     @FXML
+    private MediaView mediaAhorcado;
+
+    private int errores = 0;
+    private boolean animandoFallo = false;
+
+    private MediaPlayer musicaPlayer;
+    private MediaPlayer videoPlayer;
+
     private Label welcomeText;
 
     private MediaPlayer mediaPlayer;
@@ -27,6 +36,62 @@ public class HangmanController {
     @FXML
     public void initialize() {
         iniciarMusicaFondo();
+        reproducirLoopIdle(0);
+    }
+
+    public void dibujarSiguienteParte() {
+        if (errores < 6 && !animandoFallo) {
+            errores++;
+            reproducirAnimacionFallo(errores);
+        }
+    }
+
+    @FXML
+    private void onSimularFallo() {
+        dibujarSiguienteParte();
+    }
+
+    @FXML
+    private void onNuevaPartida() {
+        errores = 0;
+        animandoFallo = false;
+        reproducirLoopIdle(0);
+    }
+
+    private void reproducirAnimacionFallo(int numeroFallo) {
+        animandoFallo = true;
+            cargarVideo("/co/edu/univalle/poe/mvc/videos/fallo" + numeroFallo + ".mp4", false, () -> {
+                animandoFallo = false;
+                reproducirLoopIdle(numeroFallo); // Al acabar fallo_.mp4, pasa a idle_.mp4
+            });
+
+
+    }
+
+    private void reproducirLoopIdle(int estado) {
+        cargarVideo("/co/edu/univalle/poe/mvc/videos/idle" + estado + ".mp4", true, null);
+    }
+
+    private void cargarVideo(String ruta, boolean enBucle, Runnable alTerminar) {
+        URL recurso = getClass().getResource(ruta);
+        if (recurso == null) return;
+        if (videoPlayer != null) {
+            videoPlayer.stop();
+            videoPlayer.dispose();
+        }
+        Media media = new Media(recurso.toExternalForm());
+        videoPlayer = new MediaPlayer(media);
+
+        videoPlayer.setOnEndOfMedia(() -> {
+            if (enBucle) {
+                videoPlayer.seek(Duration.ZERO);
+                videoPlayer.play();
+            } else if (alTerminar != null) {
+                alTerminar.run();
+            }
+        });
+        mediaAhorcado.setMediaPlayer(videoPlayer);
+        videoPlayer.play();
     }
 
     @FXML

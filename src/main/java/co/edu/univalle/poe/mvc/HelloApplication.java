@@ -18,7 +18,7 @@ public class HelloApplication extends Application {
         stage.getIcons().add(new Image(Objects.requireNonNull(
                 HelloApplication.class.getResourceAsStream("images/icon.png")
         )));
-        stage.setTitle("Hello!");
+        stage.setTitle("HangMan Game!");
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
