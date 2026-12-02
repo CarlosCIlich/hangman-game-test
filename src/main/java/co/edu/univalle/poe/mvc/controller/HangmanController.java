@@ -103,6 +103,9 @@ public class HangmanController {
                 newScene.addEventFilter(KeyEvent.KEY_TYPED, this::manejarTecla);
             }
         });
+        // para que el usuario pueda iniciar la partida presionando enter.
+        textFieldNombreJugador.setOnAction(evento -> onNuevaPartida());
+
         iniciarMusicaFondo();
         reproducirLoopIdle(0);
     }
