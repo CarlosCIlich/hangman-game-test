@@ -9,7 +9,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.fxml.FXML;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -28,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-
+import javafx.animation.PauseTransition;
 import javafx.scene.media.MediaView;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -65,6 +64,8 @@ public class HangmanController {
     private MediaPlayer mediaPlayer;
     private Label lblMensajeAyuda;
     private String estiloOriginal;
+    private PauseTransition timeoutAnimacion;
+    private int videoToken = 0;
 
     private static final String ESTILO_CASILLA_VACIA =
             "-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #FFFFFF; " +
@@ -83,7 +84,6 @@ public class HangmanController {
     private GestorArchivos gestorArchivos = new GestorArchivos();
     private List<Label> casillas = new ArrayList<>();
     private Partida partida;
-    private boolean resultado;
 
     @FXML
     public void initialize() {
@@ -120,7 +120,7 @@ public class HangmanController {
 
     private void reproducirAnimacionFallo(int numeroFallo) {
         animandoFallo = true;
-        cargarVideo("/co/edu/univalle/poe/mvc/videos/fallo" + numeroFallo + ".mp4", false, () -> {
+        cargarVideo("/co/edu/univalle/poe/mvc/videos/convertidos/fallo" + numeroFallo + ".mp4", false, () -> {
             animandoFallo = false;
             reproducirLoopIdle(numeroFallo); // Al acabar fallo_.mp4, pasa a idle_.mp4
         });
@@ -129,29 +129,106 @@ public class HangmanController {
     }
 
     private void reproducirLoopIdle(int estado) {
-        cargarVideo("/co/edu/univalle/poe/mvc/videos/idle" + estado + ".mp4", true, null);
+        cargarVideo("/co/edu/univalle/poe/mvc/videos/convertidos/idle" + estado + ".mp4", true, null);
     }
 
     private void cargarVideo(String ruta, boolean enBucle, Runnable alTerminar) {
-        URL recurso = getClass().getResource(ruta);
-        if (recurso == null) return;
-        if (videoPlayer != null) {
-            videoPlayer.stop();
-            videoPlayer.dispose();
-        }
-        Media media = new Media(recurso.toExternalForm());
-        videoPlayer = new MediaPlayer(media);
+        int tokenActual = ++videoToken;
+        limpiarReproductor();
 
-        videoPlayer.setOnEndOfMedia(() -> {
-            if (enBucle) {
-                videoPlayer.seek(Duration.ZERO);
-                videoPlayer.play();
-            } else if (alTerminar != null) {
+        // Para poder modificar su contenido utilizamos un arreglo de booleanos.
+        boolean[] completado = {false};
+        Runnable finalizarSeguro = () -> {
+            if (completado[0] || tokenActual != videoToken) {
+                return;
+            }
+            completado[0] = true;
+            detenerTimeoutAnimacion();
+            if (alTerminar != null) {
                 alTerminar.run();
             }
-        });
-        mediaAhorcado.setMediaPlayer(videoPlayer);
-        videoPlayer.play();
+        };
+
+        URL recurso = getClass().getResource(ruta);
+        if (recurso == null) {
+            System.err.println("No se encontró el video: " + ruta);
+            finalizarSeguro.run();
+            return;
+        }
+
+        try {
+            Media media = new Media(recurso.toExternalForm());
+            MediaPlayer nuevoPlayer = new MediaPlayer(media);
+            videoPlayer = nuevoPlayer;
+
+            media.setOnError(() -> {
+                System.err.println("Error cargando Media (" + ruta + "): " + media.getError());
+                finalizarSeguro.run();
+            });
+
+            nuevoPlayer.setOnError(() -> {
+                System.err.println("Error reproduciendo (" + ruta + "): " + nuevoPlayer.getError());
+                finalizarSeguro.run();
+            });
+
+            nuevoPlayer.setOnHalted(() -> {
+                System.err.println("Reproductor detenido (HALTED) en: " + ruta);
+                finalizarSeguro.run();
+            });
+
+            if (enBucle) {
+                nuevoPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+            } else {
+                nuevoPlayer.setOnEndOfMedia(finalizarSeguro);
+                programarTimeoutAnimacion(Duration.seconds(5), finalizarSeguro);
+            }
+
+            nuevoPlayer.setOnReady(() -> {
+                if (tokenActual != videoToken) {
+                    return;
+                }
+                if (!enBucle) {
+                    Duration duracion = media.getDuration();
+                    if (duracion != null && !duracion.isUnknown() && !duracion.isIndefinite()) {
+                        programarTimeoutAnimacion(duracion.add(Duration.millis(600)), finalizarSeguro);
+                    }
+                }
+                nuevoPlayer.play();
+            });
+
+            mediaAhorcado.setMediaPlayer(nuevoPlayer);
+        } catch (Exception e) {
+            System.err.println("Excepción al inicializar video (" + ruta + "): " + e.getMessage());
+            finalizarSeguro.run();
+        }
+    }
+
+    private void limpiarReproductor(){
+        detenerTimeoutAnimacion();
+        mediaAhorcado.setMediaPlayer(null);
+        if (videoPlayer != null) {
+            videoPlayer.setOnReady(null);
+            videoPlayer.setOnEndOfMedia(null);
+            videoPlayer.setOnError(null);
+            videoPlayer.setOnHalted(null);
+            videoPlayer.stop();
+            videoPlayer.dispose();
+            videoPlayer = null;
+        }
+    }
+
+    private void programarTimeoutAnimacion(Duration tiempo, Runnable accion) {
+        detenerTimeoutAnimacion();
+        timeoutAnimacion = new PauseTransition(tiempo);
+        timeoutAnimacion.setOnFinished(e -> accion.run());
+        timeoutAnimacion.play();
+    }
+
+    private void detenerTimeoutAnimacion() {
+        if (timeoutAnimacion != null) {
+            timeoutAnimacion.stop();
+            timeoutAnimacion = null;
+        }
     }
 
     @FXML
@@ -202,7 +279,6 @@ public class HangmanController {
         }
 
         partida = new Partida(nombre, palabraSecreta);
-        resultado = false;
         textFieldNombreJugador.setDisable(true);
         lblEstadoPalabra.setStyle(estiloOriginal);
 
@@ -350,7 +426,7 @@ public class HangmanController {
         textFieldNombreJugador.setDisable(false);
         revelarPalabra();
         if (victoria) {
-            cargarVideo("/co/edu/univalle/poe/mvc/videos/win.mp4", true, null);
+            cargarVideo("/co/edu/univalle/poe/mvc/videos/convertidos/win.mp4", true, null);
 
             lblEstadoPalabra.setText("¡Felicitaciones, ganaste!");
             lblEstadoPalabra.setStyle("-fx-background-color: #D4EDDA; -fx-text-fill: #1E6B38; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 6 28 6 28; -fx-background-radius: 16;");
