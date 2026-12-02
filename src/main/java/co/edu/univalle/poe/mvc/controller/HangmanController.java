@@ -1,5 +1,6 @@
 package co.edu.univalle.poe.mvc.controller;
 
+
 import co.edu.univalle.poe.mvc.HelloApplication;
 import co.edu.univalle.poe.mvc.model.*;
 import javafx.fxml.FXML;
@@ -9,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.fxml.FXML;
+import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -30,6 +32,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class HangmanController {
+
     @FXML
     public VBox root;
     @FXML
@@ -50,6 +53,8 @@ public class HangmanController {
     public HBox hboxHistorial;
     @FXML
     private MediaView mediaAhorcado;
+    @FXML
+    private Slider sliderVolumen;
 
     private int errores = 0; //check this
     private boolean animandoFallo = false;
@@ -160,10 +165,8 @@ public class HangmanController {
         if (recurso != null) {
             Media media = new Media(recurso.toExternalForm());
             mediaPlayer = new MediaPlayer(media);
-            mediaPlayer.setVolume(0.4);
-
-            // Fuerza el reinicio desde el segundo 0 cada vez que termina la pista
-            mediaPlayer.setOnEndOfMedia(() -> {
+            mediaPlayer.volumeProperty().bind(sliderVolumen.valueProperty()); //se relaciona directamente con el volumen del slider
+            mediaPlayer.setOnEndOfMedia(() -> {// fuerza el reinicio desde el segundo 0 cada vez que termina la pista
                 mediaPlayer.seek(Duration.ZERO);
                 mediaPlayer.play();
             });
@@ -199,7 +202,10 @@ public class HangmanController {
         reproducirLoopIdle(0);
 
         construirCasillas(palabraSecreta.length());
+        lblIntentos.setVisible(true);
+        Intentostext.setVisible(true);
         lblIntentos.setText(partida.getIntentosRestantes() + " de " + partida.getMaxErrores());
+        actualizarColorIntentos(partida.getIntentosRestantes());
         ocultarMensaje();
         root.requestFocus();
 
@@ -291,7 +297,7 @@ public class HangmanController {
             }
             case LETRA_INCORRECTA -> {
                 lblIntentos.setText(partida.getIntentosRestantes() + " de " + partida.getMaxErrores());
-
+                actualizarColorIntentos(partida.getIntentosRestantes());
                 if (partida.getEstadoPartida() == EstadoPartida.PERDIDA) {
                     finalizarPartida(false);
                 } else {
@@ -361,5 +367,19 @@ public class HangmanController {
             mostrarMensaje(mensajeFinal + " | Error: no se pudo guardar en historial.txt.");
         }
 
+    }
+
+    private void actualizarColorIntentos(int restantes) {
+        String colores;
+        if (restantes >= 6) {
+            colores = "-fx-background-color: #D4EDDA; -fx-text-fill: #1E6B38;";
+        } else if (restantes >= 3) {
+            colores = "-fx-background-color: #faff00; -fx-text-fill: #ce9300;";
+        } else if (restantes == 2) {
+            colores = "-fx-background-color: #FDEBD0; -fx-text-fill: #B95000;";
+        } else {
+            colores = "-fx-background-color: #FADBD8; -fx-text-fill: #B83B3B;";
+        }
+        lblIntentos.setStyle(colores + " -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 4 14 4 14; -fx-background-radius: 12;");
     }
 }
