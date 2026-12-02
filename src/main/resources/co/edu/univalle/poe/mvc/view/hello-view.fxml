@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" prefWidth="760.0" spacing="20.0"
+<VBox fx:id="root" alignment="TOP_CENTER" prefWidth="760.0" spacing="20.0"
       style="-fx-background-color: #FAF8F5; -fx-font-family: 'Segoe UI', sans-serif;"
       xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="co.edu.univalle.poe.mvc.controller.HangmanController">
@@ -31,9 +31,10 @@
 
         <HBox alignment="CENTER_LEFT" spacing="12.0">
             <Label style="-fx-text-fill: #232B3E; -fx-font-size: 15px; -fx-font-weight: bold;" text="Nombre del jugador:" />
-            <TextField prefWidth="280.0" promptText="Escribe tu nombre" text="Sarah" style="-fx-background-color: #FFFFFF; -fx-text-fill: #232B3E; -fx-font-size: 14px; -fx-padding: 8 14 8 14; -fx-background-radius: 12; -fx-border-color: #8E9AAF; -fx-border-radius: 12; -fx-border-width: 1.5;" />
+            <TextField fx:id="textFieldNombreJugador" prefWidth="280.0" promptText="Escribe tu nombre" text="Sarah" style="-fx-background-color: #FFFFFF; -fx-text-fill: #232B3E; -fx-font-size: 14px; -fx-padding: 8 14 8 14; -fx-background-radius: 12; -fx-border-color: #8E9AAF; -fx-border-radius: 12; -fx-border-width: 1.5;" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button text="▶  Nueva partida" style="-fx-background-color: #232B3E; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 22 10 22; -fx-background-radius: 22; -fx-cursor: hand;" />
+            <Button fx:id="btnNuevaPartida" text="▶  Nueva partida" style="-fx-background-color: #232B3E; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 22 10 22; -fx-background-radius: 22; -fx-cursor: hand;"
+                    onAction="#onNuevaPartida"/>
         </HBox>
 
         <HBox alignment="CENTER" spacing="30.0">
@@ -47,14 +48,7 @@
                 <Label style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 6 32 6 32; -fx-background-radius: 16;" text="Palabra secreta" />
 
                 <!-- Casillas de letras -->
-                <HBox alignment="CENTER" spacing="10.0">
-                    <Label alignment="CENTER" text="" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #FFFFFF; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
-                    <Label alignment="CENTER" text="A" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
-                    <Label alignment="CENTER" text="" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #FFFFFF; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
-                    <Label alignment="CENTER" text="A" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
-                    <Label alignment="CENTER" text="" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #FFFFFF; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
-                    <Label alignment="CENTER" text="" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #FFFFFF; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
-                    <Label alignment="CENTER" text="A" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
+                <HBox fx:id="hboxCasillasLetras" alignment="CENTER" spacing="10.0">
                 </HBox>
 
                 <Separator style="-fx-opacity: 0.45;" />
@@ -62,13 +56,13 @@
                 <!-- Intentos restantes -->
                 <HBox alignment="CENTER" spacing="10.0">
                     <Label style="-fx-text-fill: #232B3E; -fx-font-size: 16px; -fx-font-weight: bold;" text="Intentos restantes:" />
-                    <Label style="-fx-background-color: #FADBD8; -fx-text-fill: #B83B3B; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 4 14 4 14; -fx-background-radius: 12;" text="6 de 6" />
+                    <Label fx:id="lblIntentos" style="-fx-background-color: #FADBD8; -fx-text-fill: #B83B3B; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 4 14 4 14; -fx-background-radius: 12;" text="6 de 6" />
                 </HBox>
             </VBox>
         </HBox>
 
-        <HBox alignment="CENTER_LEFT">
-            <Button mnemonicParsing="false" text="🕒  Ver historial" style="-fx-background-color: #FFFFFF; -fx-text-fill: #232B3E; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 9 20 9 20; -fx-background-radius: 22; -fx-border-color: #232B3E; -fx-border-radius: 22; -fx-border-width: 2; -fx-cursor: hand;" />
+        <HBox fx:id="hboxHistorial" alignment="CENTER_LEFT">
+            <Button fx:id="btnVerHistorial" mnemonicParsing="false" text="🕒  Ver historial" style="-fx-background-color: #FFFFFF; -fx-text-fill: #232B3E; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 9 20 9 20; -fx-background-radius: 22; -fx-border-color: #232B3E; -fx-border-radius: 22; -fx-border-width: 2; -fx-cursor: hand;" onAction="#onVerHistorial" />
             <Button mnemonicParsing="false" onAction="#onAbrirAyuda" text="❓  Cómo jugar" style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 9 20 9 20; -fx-background-radius: 22; -fx-border-color: #232B3E; -fx-border-radius: 22; -fx-border-width: 2; -fx-cursor: hand;" />
             <Button mnemonicParsing="false" onAction="#onSimularFallo" text="⚠  Simular fallo (+1 parte)" style="-fx-background-color: #DF5A5A; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 22 10 22; -fx-background-radius: 22; -fx-cursor: hand;" />
             <Region HBox.hgrow="ALWAYS" />

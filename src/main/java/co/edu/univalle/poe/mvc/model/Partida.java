@@ -1,10 +1,7 @@
 package co.edu.univalle.poe.mvc.model;
 
 import java.lang.reflect.Array;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Locale;
-import java.util.Set;
+import java.util.*;
 
 public class Partida {
 
@@ -19,12 +16,14 @@ public class Partida {
 
     public Partida(String nombreJugador, String palabraSecreta){
 
-        this.jugador = new Jugador(nombreJugador);
-        this.errores = 0;
+        jugador = new Jugador(nombreJugador);
+        errores = 0;
         estadoPartida = EstadoPartida.EN_CURSO;
         this.palabraSecreta = palabraSecreta;
         progreso = new char[this.palabraSecreta.length()];
         Arrays.fill(this.progreso, '_');
+        // no permite duplicados.
+        letrasProbadas = new HashSet<>();
     }
 
     public ResultadoIntento probarLetra(String entrada){
@@ -33,11 +32,11 @@ public class Partida {
             throw new IllegalStateException("La partida ya terminó. Inicia una nueva partida.");
         }
 
-        if (esValida(entrada)){
+        if (!esValida(entrada)){
             return ResultadoIntento.LETRA_INVALIDA;
         }
 
-        char letra = entrada.charAt(0);
+        char letra = entrada.toLowerCase(Locale.ROOT).charAt(0);
 
         if (letrasProbadas.contains(letra)){
             return ResultadoIntento.LETRA_REPETIDA;
@@ -45,10 +44,11 @@ public class Partida {
 
         letrasProbadas.add(letra);
 
-        // Check Working
         boolean acierto = false;
+        //recorremos toda la palabra.
         for (int i = 0; i < palabraSecreta.length(); i++) {
             if (palabraSecreta.charAt(i) == letra) {
+                //reemplazamos el indice i en progreso por la letra correspondiente.
                 progreso[i] = letra;
                 acierto = true;
             }
@@ -66,11 +66,12 @@ public class Partida {
         if (errores >= MAX_ERRORES) {
             estadoPartida = EstadoPartida.PERDIDA;
         }
+
         return ResultadoIntento.LETRA_INCORRECTA;
     }
 
     public boolean esValida(String auxEntrada){
-        return auxEntrada != null && auxEntrada.toLowerCase().matches("^[a-zñ]$");
+        return auxEntrada != null && auxEntrada.toLowerCase(Locale.ROOT).matches("^[a-zñ]$");
     }
 
     public boolean estaTerminada() {
@@ -86,6 +87,17 @@ public class Partida {
         return true;
     }
 
+    public int contarOcurrencias(char letra) {
+        char objetivo = letra;
+        int contador = 0;
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == objetivo) {
+                contador++;
+            }
+        }
+        return contador;
+    }
+
     public int getErrores(){
         return errores;
     }
@@ -98,4 +110,23 @@ public class Partida {
         return letrasProbadas;
     }
 
+    public String getProgresoString(){
+        return new String(progreso);
+    }
+
+    public int getMaxErrores(){
+        return MAX_ERRORES;
+    }
+
+    public EstadoPartida getEstadoPartida() {
+        return estadoPartida;
+    }
+
+    public String getPalabraSecreta() {
+        return palabraSecreta;
+    }
+
+    public String getNombre() {
+        return jugador.getNombreJugador();
+    }
 }

@@ -1,18 +1,28 @@
 package co.edu.univalle.poe.mvc.controller;
 
 import co.edu.univalle.poe.mvc.HelloApplication;
+import co.edu.univalle.poe.mvc.model.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.fxml.FXML;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 
 import javafx.scene.media.MediaView;
@@ -21,20 +31,58 @@ import javafx.util.Duration;
 
 public class HangmanController {
     @FXML
+    public VBox root;
+    @FXML
+    public TextField textFieldNombreJugador;
+    @FXML
+    public Button btnNuevaPartida;
+    @FXML
+    public HBox hboxCasillasLetras;
+    @FXML
+    public Label lblIntentos;
+    @FXML
+    public Button btnVerHistorial;
+    @FXML
+    public HBox hboxHistorial;
+    @FXML
     private MediaView mediaAhorcado;
 
-    private int errores = 0;
+    private int errores = 0; //check this
     private boolean animandoFallo = false;
 
     private MediaPlayer musicaPlayer;
     private MediaPlayer videoPlayer;
 
-    private Label welcomeText;
-
     private MediaPlayer mediaPlayer;
+    private Label lblMensajeAyuda;
+
+    private static final String ESTILO_CASILLA_VACIA =
+            "-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #FFFFFF; " +
+                    "-fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;";
+
+    private static final String ESTILO_CASILLA_REVELADA =
+            "-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; " +
+                    "-fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; " +
+                    "-fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;";
+
+    private GestorArchivos gestorArchivos = new GestorArchivos();
+    private List<Label> casillas = new ArrayList<>();
+    private Partida partida;
+    private boolean resultado;
 
     @FXML
     public void initialize() {
+        lblMensajeAyuda = new Label();
+        lblMensajeAyuda.setStyle("-fx-font-size: 13px;" + "-fx-text-fill: #D9534F;");
+        lblMensajeAyuda.setVisible(false);
+        lblMensajeAyuda.setManaged(false);
+        hboxHistorial.getChildren().add(lblMensajeAyuda);
+
+        root.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.addEventFilter(KeyEvent.KEY_TYPED, this::manejarTecla);
+            }
+        });
         iniciarMusicaFondo();
         reproducirLoopIdle(0);
     }
@@ -51,19 +99,12 @@ public class HangmanController {
         dibujarSiguienteParte();
     }
 
-    @FXML
-    private void onNuevaPartida() {
-        errores = 0;
-        animandoFallo = false;
-        reproducirLoopIdle(0);
-    }
-
     private void reproducirAnimacionFallo(int numeroFallo) {
         animandoFallo = true;
-            cargarVideo("/co/edu/univalle/poe/mvc/videos/fallo" + numeroFallo + ".mp4", false, () -> {
-                animandoFallo = false;
-                reproducirLoopIdle(numeroFallo); // Al acabar fallo_.mp4, pasa a idle_.mp4
-            });
+        cargarVideo("/co/edu/univalle/poe/mvc/videos/fallo" + numeroFallo + ".mp4", false, () -> {
+            animandoFallo = false;
+            reproducirLoopIdle(numeroFallo); // Al acabar fallo_.mp4, pasa a idle_.mp4
+        });
 
 
     }
@@ -125,7 +166,166 @@ public class HangmanController {
     }
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    public void onNuevaPartida() {
+
+        String nombre = textFieldNombreJugador.getText();
+        //Verificamos el nombre antes de buscar la palabra Secreta.
+        try{
+            new Jugador(nombre);
+        } catch (IllegalArgumentException e){
+            mostrarMensaje(e.getMessage());
+            return;
+        }
+        String palabraSecreta;
+        try {
+            palabraSecreta = gestorArchivos.seleccionarPalabraAleatoria();
+        } catch (IOException e) {
+            mostrarMensaje("No se pudo iniciar la partida, error en palabras.txt: " + e.getMessage());
+            return;
+        }
+
+        //whoops
+        errores = 0;
+        animandoFallo = false;
+        reproducirLoopIdle(0);
+
+        partida = new Partida(nombre, palabraSecreta);
+        resultado = false;
+
+        construirCasillas(palabraSecreta.length());
+        lblIntentos.setText(partida.getIntentosRestantes() + " de " + partida.getMaxErrores());
+        ocultarMensaje();
+        root.requestFocus();
+
+    }
+
+    public void onVerHistorial() {
+    }
+
+    private void construirCasillas(int longitud){
+        hboxCasillasLetras.getChildren().clear();
+        casillas.clear();
+
+        for(int i = 0; i < longitud; i++){
+            Label casilla = new Label("");
+            casilla.setAlignment(Pos.CENTER);
+            casilla.setStyle(ESTILO_CASILLA_VACIA);
+            casillas.add(casilla);
+            hboxCasillasLetras.getChildren().add(casilla);
+        }
+    }
+
+    // Provisional?
+    private void mostrarMensaje(String mensaje) {
+        lblMensajeAyuda.setText(mensaje);
+        lblMensajeAyuda.setManaged(true);
+        lblMensajeAyuda.setVisible(true);
+    }
+
+    private void ocultarMensaje() {
+        lblMensajeAyuda.setVisible(false);
+        lblMensajeAyuda.setManaged(false);
+    }
+
+    private void manejarTecla(KeyEvent event) {
+        // Permitir al usuario escribir el nombre sin gastar intentos.
+        if (textFieldNombreJugador.isFocused()) {
+            return;
+        }
+
+        // No realizar acciones si la partida no esta en curso.
+        if (partida == null || partida.estaTerminada()) {
+            return;
+        }
+
+        String entrada = event.getCharacter();
+        if (entrada == null || entrada.isEmpty()) {
+            return;
+        }
+
+        // Ignoramos las teclas de control.
+        if (Character.isISOControl(entrada.charAt(0))) {
+            return;
+        }
+        event.consume();
+
+        // probamos la letra.
+        ResultadoIntento resultadoIntento = partida.probarLetra(entrada);
+        char letraMayus = Character.toUpperCase(entrada.charAt(0));
+
+        switch (resultadoIntento) {
+
+            case LETRA_CORRECTA -> {
+                actualizarProgreso();
+                int veces = partida.contarOcurrencias(entrada.toLowerCase(Locale.ROOT).charAt(0));
+                String textoVeces = (veces == 1) ? "1 vez." : veces + " veces.";
+                mostrarMensaje("La letra " + letraMayus + " aparece " + textoVeces);
+            }
+            case PALABRA_COMPLETADA -> {
+                actualizarProgreso();
+                finalizarPartida(true);
+            }
+            case LETRA_INCORRECTA -> {
+                lblIntentos.setText(partida.getIntentosRestantes() + " de " + partida.getMaxErrores());
+
+                if (partida.getEstadoPartida() == EstadoPartida.PERDIDA) {
+                    finalizarPartida(false);
+                } else {
+                    mostrarMensaje("La letra " + letraMayus + " no está en la palabra.");
+                }
+            }
+            case LETRA_REPETIDA ->
+                    mostrarMensaje("Ya probaste la letra " + letraMayus + ". Tus intentos no cambian.");
+
+            case LETRA_INVALIDA ->
+                    mostrarMensaje("Dato inválido ('" + entrada + "'). Ingresa solo letras (A-Z, Ñ).");
+        }
+    }
+
+    private void actualizarProgreso() {
+        String progreso = partida.getProgresoString();
+
+        for (int i = 0; i < progreso.length(); i++) {
+            char c = progreso.charAt(i);
+            Label casilla = casillas.get(i);
+
+            if (c != '_') {
+                casilla.setText(String.valueOf(Character.toUpperCase(c)));
+                casilla.setStyle(ESTILO_CASILLA_REVELADA);
+            }
+        }
+    }
+
+    private void revelarPalabra(){
+        String palabra = partida.getPalabraSecreta();
+
+        for (int i = 0; i < palabra.length(); i++){
+            Label casilla = casillas.get(i);
+            casilla.setText(String.valueOf(Character.toUpperCase(palabra.charAt(i))));
+            casilla.setStyle(ESTILO_CASILLA_REVELADA);
+        }
+    }
+
+    private void finalizarPartida(boolean victoria){
+        revelarPalabra();
+
+        String resultado = victoria ? "Victoria" : "Derrota";
+        String mensajeFinal = victoria ? "¡Victoria! Descubriste la palabra: " + partida.getPalabraSecreta().toUpperCase()
+                                        : "Derrota. La palabra secreta era: " + partida.getPalabraSecreta().toUpperCase();
+
+        mostrarMensaje(mensajeFinal);
+
+        InfoJugador registro = new InfoJugador(
+                partida.getNombre(),
+                partida.getPalabraSecreta(),
+                resultado,
+                partida.getErrores()
+        );
+
+        EstadoArchivo estadoGuardado = gestorArchivos.guardarPuntaje(registro);
+        if (estadoGuardado == EstadoArchivo.GUARDADO_ERROR) {
+            mostrarMensaje(mensajeFinal + " | Error: no se pudo guardar en historial.txt.");
+        }
+
     }
 }
