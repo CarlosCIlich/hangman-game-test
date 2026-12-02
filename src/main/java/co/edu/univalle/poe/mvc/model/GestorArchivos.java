@@ -53,7 +53,7 @@ public class GestorArchivos {
         }
 
         if (palabras.isEmpty()) {
-            throw new IOException("El arhivo " + RUTA_ARCHIVO.getFileName() + " esta vacio.");
+            throw new IOException("El archivo " + RUTA_ARCHIVO.getFileName() + " esta vacio.");
         }
 
         int indiceRandom = random.nextInt(palabras.size());
