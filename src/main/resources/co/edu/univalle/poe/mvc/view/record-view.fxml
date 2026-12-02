@@ -2,47 +2,62 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" prefWidth="600.0" spacing="18.0"
+<VBox alignment="TOP_CENTER" prefHeight="500.0" prefWidth="760.0" spacing="18.0"
       style="-fx-background-color: #FAF8F5; -fx-font-family: 'Segoe UI', sans-serif;"
-      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="co.edu.univalle.poe.mvc.controller.HistorialController">
 
-    <!-- Barra superior (mismo estilo que help-view.fxml) -->
     <HBox alignment="CENTER_LEFT"
           style="-fx-background-color: #232B3E; -fx-background-radius: 0 0 18 18;">
         <padding>
             <Insets bottom="16.0" left="26.0" right="26.0" top="16.0" />
         </padding>
-        <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: bold; -fx-border-color: transparent transparent #F5B041 transparent; -fx-border-width: 0 0 3 0;"
-               text="Historial de partidas" />
+        <Label text="Historial de partidas"
+               style="-fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: bold; -fx-border-color: transparent transparent #F5B041 transparent; -fx-border-width: 0 0 3 0;" />
     </HBox>
 
-    <!-- Contenedor tipo tarjeta -->
-    <VBox spacing="12.0">
+    <VBox spacing="12.0" VBox.vgrow="ALWAYS">
         <padding>
             <Insets bottom="26.0" left="26.0" right="26.0" top="4.0" />
         </padding>
 
-        <VBox style="-fx-background-color: #FFFFFF; -fx-padding: 12; -fx-background-radius: 14; -fx-border-color: #B4C0D3; -fx-border-radius: 14; -fx-border-width: 1.5;">
-            <TableView fx:id="tablaHistorial" prefHeight="320.0"
-                       style="-fx-background-color: transparent; -fx-font-size: 14px;">
-                <columns>
-                    <TableColumn fx:id="colNombre" prefWidth="150.0" text="Nombre" />
-                    <TableColumn fx:id="colPalabra" prefWidth="165.0" text="Palabra secreta" />
-                    <TableColumn fx:id="colResultado" prefWidth="115.0" text="Resultado" />
-                    <TableColumn fx:id="colErrores" prefWidth="90.0" text="Errores" />
-                </columns>
-                <placeholder>
-                    <Label fx:id="lblPlaceholder"
-                           style="-fx-text-fill: #5C677D; -fx-font-size: 14px; -fx-font-weight: bold;"
-                           text="No hay registros guardados" />
-                </placeholder>
-            </TableView>
-        </VBox>
+        <Label text="Consulta los resultados de tus partidas anteriores."
+               style="-fx-text-fill: #232B3E; -fx-font-size: 14px;" />
+
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                    style="-fx-background: #FAF8F5; -fx-background-color: #FAF8F5;">
+            <content>
+                <GridPane fx:id="tablaHistorial" alignment="TOP_LEFT" hgap="8.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+                        <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+                        <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+                        <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Nombre" wrapText="true"
+                               GridPane.columnIndex="0" GridPane.rowIndex="0"
+                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+                        <Label text="Palabra secreta" wrapText="true"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"
+                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+                        <Label text="Resultado" wrapText="true"
+                               GridPane.columnIndex="2" GridPane.rowIndex="0"
+                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+                        <Label text="Número de errores" wrapText="true"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"
+                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+                    </children>
+                </GridPane>
+            </content>
+        </ScrollPane>
     </VBox>
 </VBox>

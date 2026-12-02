@@ -84,7 +84,7 @@ public class HangmanController {
         Intentostext.setVisible(false);
         lblIntentos.setVisible(false);
         lblMensajeAyuda = new Label();
-        lblMensajeAyuda.setStyle("-fx-font-size: 13px;" + "-fx-text-fill: #D9534F;");
+        lblMensajeAyuda.setStyle("-fx-font-size: 20px;" + "-fx-text-fill: #000000;");
         lblMensajeAyuda.setVisible(false);
         lblMensajeAyuda.setManaged(false);
         hboxHistorial.getChildren().add(lblMensajeAyuda);
@@ -194,18 +194,33 @@ public class HangmanController {
         partida = new Partida(nombre, palabraSecreta);
         resultado = false;
 
+        errores = partida.getErrores();
+        animandoFallo = false;
+        reproducirLoopIdle(0);
+
         construirCasillas(palabraSecreta.length());
         lblIntentos.setText(partida.getIntentosRestantes() + " de " + partida.getMaxErrores());
         ocultarMensaje();
         root.requestFocus();
 
-        errores = partida.getErrores();
-        animandoFallo = false;
-        reproducirLoopIdle(0);
-
     }
 
     public void onVerHistorial() {
+        try{
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/co/edu/univalle/poe/mvc/view/record-view.fxml")
+            );
+
+            Stage stage = new Stage();
+            stage.getIcons().add(new Image(Objects.requireNonNull(
+                    HelloApplication.class.getResourceAsStream("images/icon.png")
+            )));
+            stage.setTitle("Historial de partidas");
+            stage.setScene(new Scene(loader.load()));
+            stage.show();
+        } catch (IOException e) {
+            mostrarMensaje("No se pudo cargar la ventana del historial.");
+        }
     }
 
     private void construirCasillas(int longitud){

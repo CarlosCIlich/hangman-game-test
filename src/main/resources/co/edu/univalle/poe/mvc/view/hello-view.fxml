@@ -49,8 +49,14 @@
 
                 <!-- Casillas de letras -->
                 <HBox fx:id="hboxCasillasLetras" alignment="CENTER" spacing="10.0">
+                    <Label alignment="CENTER" text="H" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
+                    <Label alignment="CENTER" text="A" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
+                    <Label alignment="CENTER" text="N" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
+                    <Label alignment="CENTER" text="G" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
+                    <Label alignment="CENTER" text="M" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
+                    <Label alignment="CENTER" text="A" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
+                    <Label alignment="CENTER" text="N" style="-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; -fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;" />
                 </HBox>
-
                 <Separator style="-fx-opacity: 0.45;" />
 
                 <!-- Intentos restantes -->
@@ -61,7 +67,7 @@
             </VBox>
         </HBox>
 
-        <HBox fx:id="hboxHistorial" alignment="CENTER_LEFT">
+        <HBox fx:id="hboxHistorial" alignment="CENTER_LEFT" spacing="5.0">
             <Button fx:id="btnVerHistorial" mnemonicParsing="false" text="🕒  Ver historial" style="-fx-background-color: #FFFFFF; -fx-text-fill: #232B3E; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 9 20 9 20; -fx-background-radius: 22; -fx-border-color: #232B3E; -fx-border-radius: 22; -fx-border-width: 2; -fx-cursor: hand;" onAction="#onVerHistorial" />
             <Button mnemonicParsing="false" onAction="#onAbrirAyuda" text="❓  Cómo jugar" style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 9 20 9 20; -fx-background-radius: 22; -fx-border-color: #232B3E; -fx-border-radius: 22; -fx-border-width: 2; -fx-cursor: hand;" />
             <Region HBox.hgrow="ALWAYS" />
