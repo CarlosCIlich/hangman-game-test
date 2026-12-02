@@ -299,15 +299,15 @@ public class HangmanController {
                 if (partida.getEstadoPartida() == EstadoPartida.PERDIDA) {
                     finalizarPartida(false);
                 } else {
-                    mostrarMensaje("La letra " + letraMayus + " no está en la palabra.", "#000000");
+                    mostrarMensaje("La letra " + letraMayus + " no está en la palabra.", "#D9534F");
                 }
                 dibujarSiguienteParte();
             }
             case LETRA_REPETIDA ->
-                    mostrarMensaje("Ya probaste la letra " + letraMayus + ". Tus intentos no cambian.", "#000000");
+                    mostrarMensaje("Ya probaste la letra " + letraMayus + ". Tus intentos no cambian.", "#D9534F");
 
             case LETRA_INVALIDA ->
-                    mostrarMensaje("Dato inválido ('" + entrada + "'). Ingresa solo letras (A-Z, Ñ).", "#000000");
+                    mostrarMensaje("Dato inválido ('" + entrada + "'). Ingresa solo letras (A-Z, Ñ).", "#D9534F");
         }
     }
 
@@ -350,7 +350,7 @@ public class HangmanController {
         String resultado = victoria ? "Victoria" : "Derrota";
         String mensajeFinal = victoria ? "¡Victoria! Descubriste la palabra: " + partida.getPalabraSecreta().toUpperCase()
                                         : "Derrota. La palabra secreta era: " + partida.getPalabraSecreta().toUpperCase();
-        String color = victoria ? "#1E6B38;" : "#D9534F;";
+        String color = victoria ? "#1E6B38" : "#D9534F";
         mostrarMensaje(mensajeFinal, color);
 
         InfoJugador registro = new InfoJugador(
