@@ -58,7 +58,6 @@ public class HangmanController {
     @FXML
     private Slider sliderVolumen;
 
-    private int errores = 0; //check this
     private boolean animandoFallo = false;
 
     private MediaPlayer musicaPlayer;
@@ -113,6 +112,7 @@ public class HangmanController {
     }
 
     public void dibujarSiguienteParte() {
+        int errores = partida.getErrores();
         if (errores < 6 && !animandoFallo) {
             errores++;
             reproducirAnimacionFallo(errores);
@@ -208,7 +208,6 @@ public class HangmanController {
         textFieldNombreJugador.setDisable(true);
         lblEstadoPalabra.setStyle(estiloOriginal);
 
-        errores = partida.getErrores();
         animandoFallo = false;
         reproducirLoopIdle(0);
 
@@ -361,6 +360,9 @@ public class HangmanController {
             for (Label casilla : casillas) {
                 casilla.setStyle(ESTILO_CASILLA_VICTORIA);
             }
+        } else {
+            lblEstadoPalabra.setText("¡Perdiste!");
+            lblEstadoPalabra.setStyle("-fx-background-color: #F2B1B1; -fx-text-fill: #D9534F; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 6 28 6 28; -fx-background-radius: 16;");
         }
         String resultado = victoria ? "Victoria" : "Derrota";
         String mensajeFinal = victoria ? "¡Victoria! Descubriste la palabra: " + partida.getPalabraSecreta().toUpperCase()
