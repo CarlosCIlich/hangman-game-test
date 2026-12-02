@@ -94,10 +94,6 @@ public class HangmanController {
         }
     }
 
-    @FXML
-    private void onSimularFallo() {
-        dibujarSiguienteParte();
-    }
 
     private void reproducirAnimacionFallo(int numeroFallo) {
         animandoFallo = true;
@@ -184,11 +180,6 @@ public class HangmanController {
             return;
         }
 
-        //whoops
-        errores = 0;
-        animandoFallo = false;
-        reproducirLoopIdle(0);
-
         partida = new Partida(nombre, palabraSecreta);
         resultado = false;
 
@@ -196,6 +187,10 @@ public class HangmanController {
         lblIntentos.setText(partida.getIntentosRestantes() + " de " + partida.getMaxErrores());
         ocultarMensaje();
         root.requestFocus();
+
+        errores = partida.getErrores();
+        animandoFallo = false;
+        reproducirLoopIdle(0);
 
     }
 
@@ -215,7 +210,6 @@ public class HangmanController {
         }
     }
 
-    // Provisional?
     private void mostrarMensaje(String mensaje) {
         lblMensajeAyuda.setText(mensaje);
         lblMensajeAyuda.setManaged(true);
@@ -230,6 +224,10 @@ public class HangmanController {
     private void manejarTecla(KeyEvent event) {
         // Permitir al usuario escribir el nombre sin gastar intentos.
         if (textFieldNombreJugador.isFocused()) {
+            return;
+        }
+
+        if (animandoFallo) {
             return;
         }
 
@@ -273,6 +271,7 @@ public class HangmanController {
                 } else {
                     mostrarMensaje("La letra " + letraMayus + " no está en la palabra.");
                 }
+                dibujarSiguienteParte();
             }
             case LETRA_REPETIDA ->
                     mostrarMensaje("Ya probaste la letra " + letraMayus + ". Tus intentos no cambian.");

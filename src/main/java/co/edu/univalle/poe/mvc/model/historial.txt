@@ -1,1 +1,4 @@
 Sarahmasdmasd,manzana,Victoria,0
+Sarah,manzana,Victoria,1
+Sarah,manzana,Derrota,6
+Sarah,manzana,Derrota,6
