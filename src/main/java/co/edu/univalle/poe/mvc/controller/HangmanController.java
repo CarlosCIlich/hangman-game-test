@@ -14,6 +14,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
@@ -199,6 +200,7 @@ public class HangmanController {
 
         partida = new Partida(nombre, palabraSecreta);
         resultado = false;
+        textFieldNombreJugador.setDisable(true);
 
         errores = partida.getErrores();
         animandoFallo = false;
@@ -342,6 +344,7 @@ public class HangmanController {
     }
 
     private void finalizarPartida(boolean victoria){
+        textFieldNombreJugador.setDisable(false);
         revelarPalabra();
         if (victoria) {
             cargarVideo("/co/edu/univalle/poe/mvc/videos/win.mp4", true, null);

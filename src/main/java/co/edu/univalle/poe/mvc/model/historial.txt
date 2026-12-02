@@ -26,3 +26,10 @@ Sarah,manzana,Victoria,0
 Sarah,manzana,Victoria,0
 manzana,manzana,Victoria,0
 Sarah,manzana,Victoria,0
+Sarah,manzana,Victoria,1
+Sarah,manzana,Victoria,3
+Sarah,manzana,Victoria,0
+Ariel,manzana,Victoria,0
+Ariel,manzana,Derrota,6
+Sarah,manzana,Victoria,0
+Carlos,manzana,Victoria,0
