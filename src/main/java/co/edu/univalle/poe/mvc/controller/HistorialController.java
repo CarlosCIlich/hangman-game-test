@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 
+import java.util.Collections;
 import java.util.List;
 
 public class HistorialController {
@@ -25,6 +26,7 @@ public class HistorialController {
 
     private void cargarHistorial(){
         List<InfoJugador> historial = gestorArchivos.leerHistorial();
+        Collections.reverse(historial);
         if (gestorArchivos.getEstado() == EstadoArchivo.CARGADO_ERROR) {
             agregarMensaje("No se pudo leer el archivo historial.txt.");
             return;
