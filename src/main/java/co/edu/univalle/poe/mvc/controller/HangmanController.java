@@ -66,6 +66,7 @@ public class HangmanController {
 
     private MediaPlayer mediaPlayer;
     private Label lblMensajeAyuda;
+    private String estiloOriginal;
 
     private static final String ESTILO_CASILLA_VACIA =
             "-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #FFFFFF; " +
@@ -97,6 +98,7 @@ public class HangmanController {
         lblMensajeAyuda.setVisible(false);
         lblMensajeAyuda.setManaged(false);
         hboxHistorial.getChildren().add(lblMensajeAyuda);
+        estiloOriginal = lblEstadoPalabra.getStyle();
 
         root.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
@@ -204,6 +206,7 @@ public class HangmanController {
         partida = new Partida(nombre, palabraSecreta);
         resultado = false;
         textFieldNombreJugador.setDisable(true);
+        lblEstadoPalabra.setStyle(estiloOriginal);
 
         errores = partida.getErrores();
         animandoFallo = false;
