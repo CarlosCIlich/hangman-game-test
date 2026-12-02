@@ -14,6 +14,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -84,7 +85,9 @@ public class HangmanController {
         Intentostext.setVisible(false);
         lblIntentos.setVisible(false);
         lblMensajeAyuda = new Label();
-        lblMensajeAyuda.setStyle("-fx-font-size: 20px;" + "-fx-text-fill: #000000;");
+        lblMensajeAyuda.setWrapText(true);
+        lblMensajeAyuda.setMaxWidth(400);
+        lblMensajeAyuda.setMinHeight(Region.USE_PREF_SIZE);
         lblMensajeAyuda.setVisible(false);
         lblMensajeAyuda.setManaged(false);
         hboxHistorial.getChildren().add(lblMensajeAyuda);
@@ -180,14 +183,14 @@ public class HangmanController {
         try{
             new Jugador(nombre);
         } catch (IllegalArgumentException e){
-            mostrarMensaje(e.getMessage());
+            mostrarMensaje(e.getMessage(), "#000000");
             return;
         }
         String palabraSecreta;
         try {
             palabraSecreta = gestorArchivos.seleccionarPalabraAleatoria();
         } catch (IOException e) {
-            mostrarMensaje("No se pudo iniciar la partida, error en palabras.txt: " + e.getMessage());
+            mostrarMensaje("No se pudo iniciar la partida, error en palabras.txt: " + e.getMessage(), "#000000");
             return;
         }
 
@@ -219,7 +222,7 @@ public class HangmanController {
             stage.setScene(new Scene(loader.load()));
             stage.show();
         } catch (IOException e) {
-            mostrarMensaje("No se pudo cargar la ventana del historial.");
+            mostrarMensaje("No se pudo cargar la ventana del historial.", "#000000");
         }
     }
 
@@ -236,7 +239,8 @@ public class HangmanController {
         }
     }
 
-    private void mostrarMensaje(String mensaje) {
+    private void mostrarMensaje(String mensaje, String color) {
+        lblMensajeAyuda.setStyle("-fx-font-size: 18px;" + "-fx-text-fill: " + color + ";");
         lblMensajeAyuda.setText(mensaje);
         lblMensajeAyuda.setManaged(true);
         lblMensajeAyuda.setVisible(true);
@@ -283,7 +287,7 @@ public class HangmanController {
                 actualizarProgreso();
                 int veces = partida.contarOcurrencias(entrada.toLowerCase(Locale.ROOT).charAt(0));
                 String textoVeces = (veces == 1) ? "1 vez." : veces + " veces.";
-                mostrarMensaje("La letra " + letraMayus + " aparece " + textoVeces);
+                mostrarMensaje("La letra " + letraMayus + " aparece " + textoVeces, "#000000");
             }
             case PALABRA_COMPLETADA -> {
                 actualizarProgreso();
@@ -295,15 +299,15 @@ public class HangmanController {
                 if (partida.getEstadoPartida() == EstadoPartida.PERDIDA) {
                     finalizarPartida(false);
                 } else {
-                    mostrarMensaje("La letra " + letraMayus + " no está en la palabra.");
+                    mostrarMensaje("La letra " + letraMayus + " no está en la palabra.", "#000000");
                 }
                 dibujarSiguienteParte();
             }
             case LETRA_REPETIDA ->
-                    mostrarMensaje("Ya probaste la letra " + letraMayus + ". Tus intentos no cambian.");
+                    mostrarMensaje("Ya probaste la letra " + letraMayus + ". Tus intentos no cambian.", "#000000");
 
             case LETRA_INVALIDA ->
-                    mostrarMensaje("Dato inválido ('" + entrada + "'). Ingresa solo letras (A-Z, Ñ).");
+                    mostrarMensaje("Dato inválido ('" + entrada + "'). Ingresa solo letras (A-Z, Ñ).", "#000000");
         }
     }
 
@@ -346,8 +350,8 @@ public class HangmanController {
         String resultado = victoria ? "Victoria" : "Derrota";
         String mensajeFinal = victoria ? "¡Victoria! Descubriste la palabra: " + partida.getPalabraSecreta().toUpperCase()
                                         : "Derrota. La palabra secreta era: " + partida.getPalabraSecreta().toUpperCase();
-        lblMensajeAyuda.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: " + (victoria ? "#1E6B38;" : "#D9534F;"));
-        mostrarMensaje(mensajeFinal);
+        String color = victoria ? "#1E6B38;" : "#D9534F;";
+        mostrarMensaje(mensajeFinal, color);
 
         InfoJugador registro = new InfoJugador(
                 partida.getNombre(),
@@ -358,7 +362,7 @@ public class HangmanController {
 
         EstadoArchivo estadoGuardado = gestorArchivos.guardarPuntaje(registro);
         if (estadoGuardado == EstadoArchivo.GUARDADO_ERROR) {
-            mostrarMensaje(mensajeFinal + " | Error: no se pudo guardar en historial.txt.");
+            mostrarMensaje(mensajeFinal + " | Error: no se pudo guardar en historial.txt.", "#000000");
         }
 
     }
