@@ -48,11 +48,7 @@ public class InfoJugador {
         return resultado;
     }
 
-//    public void setErrores(int errores) {
-//        this.errores = errores;
-//    }
-//
-//    public void setResultado(String resultado) {
-//        this.resultado = resultado;
-//    }
+    public String getNombre(){
+        return jugador.getNombreJugador();
+    }
 }

@@ -112,7 +112,6 @@ public class GestorArchivos {
 
             while ((linea = reader.readLine()) != null) {
 
-                // Revisar si esto hace alguna diferencia.
                 if (linea.isBlank()){
                     continue;
                 }
