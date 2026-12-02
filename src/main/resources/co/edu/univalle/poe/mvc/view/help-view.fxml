@@ -5,6 +5,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 <VBox alignment="TOP_CENTER" prefWidth="500.0" spacing="18.0"
       style="-fx-background-color: #FAF8F5; -fx-font-family: 'Segoe UI', sans-serif;"
       xmlns="http://javafx.com/javafx/17">
@@ -31,8 +33,13 @@
         </HBox>
 
         <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 16 14 16; -fx-background-radius: 14; -fx-border-color: #B4C0D3; -fx-border-radius: 14; -fx-border-width: 1.5;">
-            <Label alignment="CENTER" text="3" style="-fx-min-width: 32px; -fx-min-height: 32px; -fx-background-color: #FADBD8; -fx-text-fill: #B83B3B; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 10;" />
+            <Label alignment="CENTER" text="3" style="-fx-min-width: 32px; -fx-min-height: 32px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 10;" />
             <Label style="-fx-text-fill: #232B3E; -fx-font-size: 14px;" wrapText="true" text="Tienes 6 intentos antes de que se complete el muñeco." />
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-padding: 14 16 14 16; -fx-background-radius: 14; -fx-border-color: #B4C0D3; -fx-border-radius: 14; -fx-border-width: 1.5;">
+            <Label alignment="CENTER" text="4" style="-fx-min-width: 32px; -fx-min-height: 32px; -fx-background-color: #DCE3F2; -fx-text-fill: #232B3E; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 10;" />
+            <Label style="-fx-text-fill: #232B3E; -fx-font-size: 14px;" wrapText="true" text="Tu partida se guarda automáticamente; consúltala en Ver historial." />
         </HBox>
     </VBox>
 </VBox>

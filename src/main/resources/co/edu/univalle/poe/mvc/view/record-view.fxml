@@ -15,13 +15,11 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="co.edu.univalle.poe.mvc.controller.HistorialController">
 
-    <HBox alignment="CENTER_LEFT"
-          style="-fx-background-color: #232B3E; -fx-background-radius: 0 0 18 18;">
+    <HBox alignment="CENTER_LEFT" style="-fx-background-color: #232B3E; -fx-background-radius: 0 0 18 18;">
         <padding>
             <Insets bottom="16.0" left="26.0" right="26.0" top="16.0" />
         </padding>
-        <Label text="Historial de partidas"
-               style="-fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: bold; -fx-border-color: transparent transparent #F5B041 transparent; -fx-border-width: 0 0 3 0;" />
+        <Label text="Historial de partidas" style="-fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: bold; -fx-border-color: transparent transparent #F5B041 transparent; -fx-border-width: 0 0 3 0;" />
     </HBox>
 
     <VBox spacing="12.0" VBox.vgrow="ALWAYS">
@@ -29,11 +27,23 @@
             <Insets bottom="26.0" left="26.0" right="26.0" top="4.0" />
         </padding>
 
-        <Label text="Consulta los resultados de tus partidas anteriores."
-               style="-fx-text-fill: #232B3E; -fx-font-size: 14px;" />
-
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
-                    style="-fx-background: #FAF8F5; -fx-background-color: #FAF8F5;">
+        <Label text="Consulta los resultados de tus partidas anteriores." style="-fx-text-fill: #232B3E; -fx-font-size: 14px;" />
+        <GridPane hgap="8.0">
+            <padding> <Insets right="14.0" /> </padding>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+                <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+                <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+                <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label alignment="CENTER" maxWidth="180" text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+                <Label alignment="CENTER" maxWidth="180" text="Palabra secreta" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+                <Label alignment="CENTER" maxWidth="180" text="Resultado" GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+                <Label alignment="CENTER" maxWidth="180" text="Número de errores" GridPane.columnIndex="3" GridPane.rowIndex="0" style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
+            </children>
+        </GridPane>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" style="-fx-background: #FAF8F5; -fx-background-color: #FAF8F5;">
             <content>
                 <GridPane fx:id="tablaHistorial" alignment="TOP_LEFT" hgap="8.0" vgap="8.0">
                     <columnConstraints>
@@ -42,20 +52,7 @@
                         <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
                         <ColumnConstraints percentWidth="25.0" hgrow="ALWAYS" />
                     </columnConstraints>
-                    <children>
-                        <Label text="Nombre" wrapText="true"
-                               GridPane.columnIndex="0" GridPane.rowIndex="0"
-                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
-                        <Label text="Palabra secreta" wrapText="true"
-                               GridPane.columnIndex="1" GridPane.rowIndex="0"
-                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
-                        <Label text="Resultado" wrapText="true"
-                               GridPane.columnIndex="2" GridPane.rowIndex="0"
-                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
-                        <Label text="Número de errores" wrapText="true"
-                               GridPane.columnIndex="3" GridPane.rowIndex="0"
-                               style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" />
-                    </children>
+
                 </GridPane>
             </content>
         </ScrollPane>
