@@ -60,7 +60,6 @@ public class HangmanController {
 
     private boolean animandoFallo = false;
 
-    private MediaPlayer musicaPlayer;
     private MediaPlayer videoPlayer;
 
     private MediaPlayer mediaPlayer;
@@ -113,8 +112,7 @@ public class HangmanController {
 
     public void dibujarSiguienteParte() {
         int errores = partida.getErrores();
-        if (errores < 6 && !animandoFallo) {
-            errores++;
+        if (errores <= 6 && !animandoFallo) {
             reproducirAnimacionFallo(errores);
         }
     }
@@ -309,12 +307,12 @@ public class HangmanController {
             case LETRA_INCORRECTA -> {
                 lblIntentos.setText(partida.getIntentosRestantes() + " de " + partida.getMaxErrores());
                 actualizarColorIntentos(partida.getIntentosRestantes());
+                dibujarSiguienteParte();
                 if (partida.getEstadoPartida() == EstadoPartida.PERDIDA) {
                     finalizarPartida(false);
                 } else {
                     mostrarMensaje("La letra " + letraMayus + " no está en la palabra.", "#D9534F");
                 }
-                dibujarSiguienteParte();
             }
             case LETRA_REPETIDA ->
                     mostrarMensaje("Ya probaste la letra " + letraMayus + ". Tus intentos no cambian.", "#D9534F");
