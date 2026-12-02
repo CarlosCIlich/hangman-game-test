@@ -39,7 +39,11 @@ public class HangmanController {
     @FXML
     public HBox hboxCasillasLetras;
     @FXML
+    public Label lblEstadoPalabra;
+    @FXML
     public Label lblIntentos;
+    @FXML
+    public Label Intentostext;
     @FXML
     public Button btnVerHistorial;
     @FXML
@@ -65,6 +69,11 @@ public class HangmanController {
                     "-fx-text-fill: #232B3E; -fx-font-size: 22px; -fx-font-weight: bold; " +
                     "-fx-background-radius: 11; -fx-border-color: #3B465E; -fx-border-width: 2; -fx-border-radius: 11;";
 
+    private static final String ESTILO_CASILLA_VICTORIA =
+            "-fx-min-width: 46px; -fx-min-height: 52px; -fx-background-color: #D4EDDA; " +
+                    "-fx-text-fill: #1E6B38; -fx-font-size: 22px; -fx-font-weight: bold; " +
+                    "-fx-background-radius: 11; -fx-border-color: #2E7D46; -fx-border-width: 2; -fx-border-radius: 11;";
+
     private GestorArchivos gestorArchivos = new GestorArchivos();
     private List<Label> casillas = new ArrayList<>();
     private Partida partida;
@@ -72,6 +81,8 @@ public class HangmanController {
 
     @FXML
     public void initialize() {
+        Intentostext.setVisible(false);
+        lblIntentos.setVisible(false);
         lblMensajeAyuda = new Label();
         lblMensajeAyuda.setStyle("-fx-font-size: 13px;" + "-fx-text-fill: #D9534F;");
         lblMensajeAyuda.setVisible(false);
@@ -163,7 +174,7 @@ public class HangmanController {
 
     @FXML
     public void onNuevaPartida() {
-
+        lblEstadoPalabra.setText("Palabra secreta");
         String nombre = textFieldNombreJugador.getText();
         //Verificamos el nombre antes de buscar la palabra Secreta.
         try{
@@ -307,11 +318,20 @@ public class HangmanController {
 
     private void finalizarPartida(boolean victoria){
         revelarPalabra();
+        if (victoria) {
+            cargarVideo("/co/edu/univalle/poe/mvc/videos/win.mp4", true, null);
 
+            lblEstadoPalabra.setText("¡Felicitaciones, ganaste!");
+            lblEstadoPalabra.setStyle("-fx-background-color: #D4EDDA; -fx-text-fill: #1E6B38; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 6 28 6 28; -fx-background-radius: 16;");
+
+            for (Label casilla : casillas) {
+                casilla.setStyle(ESTILO_CASILLA_VICTORIA);
+            }
+        }
         String resultado = victoria ? "Victoria" : "Derrota";
         String mensajeFinal = victoria ? "¡Victoria! Descubriste la palabra: " + partida.getPalabraSecreta().toUpperCase()
                                         : "Derrota. La palabra secreta era: " + partida.getPalabraSecreta().toUpperCase();
-
+        lblMensajeAyuda.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: " + (victoria ? "#1E6B38;" : "#D9534F;"));
         mostrarMensaje(mensajeFinal);
 
         InfoJugador registro = new InfoJugador(

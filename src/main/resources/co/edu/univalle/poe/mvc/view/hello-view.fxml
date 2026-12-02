@@ -45,7 +45,7 @@
 
             <!-- Palabra secreta e intentos -->
             <VBox alignment="CENTER" spacing="20.0" HBox.hgrow="ALWAYS">
-                <Label style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 6 32 6 32; -fx-background-radius: 16;" text="Palabra secreta" />
+                <Label fx:id="lblEstadoPalabra" style="-fx-background-color: #E3E8F4; -fx-text-fill: #232B3E; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 6 32 6 32; -fx-background-radius: 16;" text="Palabra secreta" />
 
                 <!-- Casillas de letras -->
                 <HBox fx:id="hboxCasillasLetras" alignment="CENTER" spacing="10.0">
@@ -55,7 +55,7 @@
 
                 <!-- Intentos restantes -->
                 <HBox alignment="CENTER" spacing="10.0">
-                    <Label style="-fx-text-fill: #232B3E; -fx-font-size: 16px; -fx-font-weight: bold;" text="Intentos restantes:" />
+                    <Label fx:id="Intentostext" style="-fx-text-fill: #232B3E; -fx-font-size: 16px; -fx-font-weight: bold;" text="Intentos restantes:" />
                     <Label fx:id="lblIntentos" style="-fx-background-color: #FADBD8; -fx-text-fill: #B83B3B; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 4 14 4 14; -fx-background-radius: 12;" text="6 de 6" />
                 </HBox>
             </VBox>
