@@ -26,7 +26,6 @@ public class HistorialController {
 
     private void cargarHistorial(){
         List<InfoJugador> historial = gestorArchivos.leerHistorial();
-        Collections.reverse(historial);
         if (gestorArchivos.getEstado() == EstadoArchivo.CARGADO_ERROR) {
             agregarMensaje("No se pudo leer el archivo historial.txt.");
             return;
@@ -35,6 +34,7 @@ public class HistorialController {
             agregarMensaje("Todavía no hay registros.");
             return;
         }
+        Collections.reverse(historial);
         for (int i = 0; i < historial.size(); i++) {
             InfoJugador registro = historial.get(i);
             int fila = i + 1;

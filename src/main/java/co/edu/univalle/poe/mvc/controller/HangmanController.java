@@ -81,6 +81,9 @@ public class HangmanController {
                     "-fx-text-fill: #1E6B38; -fx-font-size: 22px; -fx-font-weight: bold; " +
                     "-fx-background-radius: 11; -fx-border-color: #2E7D46; -fx-border-width: 2; -fx-border-radius: 11;";
 
+    private static final Duration TIMEOUT_DE_CARGA = Duration.seconds(5);
+    private static final Duration MARGEN_DE_FINALIZACION = Duration.millis(600);
+
     private GestorArchivos gestorArchivos = new GestorArchivos();
     private List<Label> casillas = new ArrayList<>();
     private Partida partida;
@@ -133,6 +136,7 @@ public class HangmanController {
     }
 
     private void cargarVideo(String ruta, boolean enBucle, Runnable alTerminar) {
+        // Identificamos la solicitud de reproduccion (para ignorar eventos desfasados).
         int tokenActual = ++videoToken;
         limpiarReproductor();
 
@@ -180,9 +184,10 @@ public class HangmanController {
                 nuevoPlayer.setCycleCount(MediaPlayer.INDEFINITE);
             } else {
                 nuevoPlayer.setOnEndOfMedia(finalizarSeguro);
-                programarTimeoutAnimacion(Duration.seconds(5), finalizarSeguro);
+                programarTimeoutAnimacion(TIMEOUT_DE_CARGA, finalizarSeguro);
             }
 
+            // Esperamos a que JavaFX prepare el video para iniciar la reproduccion.
             nuevoPlayer.setOnReady(() -> {
                 if (tokenActual != videoToken) {
                     return;
@@ -190,7 +195,7 @@ public class HangmanController {
                 if (!enBucle) {
                     Duration duracion = media.getDuration();
                     if (duracion != null && !duracion.isUnknown() && !duracion.isIndefinite()) {
-                        programarTimeoutAnimacion(duracion.add(Duration.millis(600)), finalizarSeguro);
+                        programarTimeoutAnimacion(duracion.add(MARGEN_DE_FINALIZACION), finalizarSeguro);
                     }
                 }
                 nuevoPlayer.play();
@@ -232,16 +237,20 @@ public class HangmanController {
     }
 
     @FXML
-    private void onAbrirAyuda() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/co/edu/univalle/poe/mvc/view/help-view.fxml"));
-        Stage stage = new Stage();
-        stage.getIcons().add(new Image(Objects.requireNonNull(
-                HelloApplication.class.getResourceAsStream("images/icon.png")
-        )));
-        stage.setTitle("Cómo jugar");
-        stage.setScene(new Scene(loader.load()));
-        stage.setResizable(false);
-        stage.show();
+    private void onAbrirAyuda(){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/co/edu/univalle/poe/mvc/view/help-view.fxml"));
+            Stage stage = new Stage();
+            stage.getIcons().add(new Image(Objects.requireNonNull(
+                    HelloApplication.class.getResourceAsStream("images/icon.png")
+            )));
+            stage.setTitle("Cómo jugar");
+            stage.setScene(new Scene(loader.load()));
+            stage.setResizable(false);
+            stage.show();
+        } catch (IOException e) {
+            mostrarMensaje("No se pudo cargar la ventana de ayuda.", "#000000");
+        }
     }
 
     private void iniciarMusicaFondo() {
@@ -261,7 +270,6 @@ public class HangmanController {
 
     @FXML
     public void onNuevaPartida() {
-        lblEstadoPalabra.setText("Palabra secreta");
         String nombre = textFieldNombreJugador.getText();
         //Verificamos el nombre antes de buscar la palabra Secreta.
         try{
@@ -279,6 +287,7 @@ public class HangmanController {
         }
 
         partida = new Partida(nombre, palabraSecreta);
+        lblEstadoPalabra.setText("Palabra secreta");
         textFieldNombreJugador.setDisable(true);
         lblEstadoPalabra.setStyle(estiloOriginal);
 
@@ -295,6 +304,7 @@ public class HangmanController {
 
     }
 
+    @FXML
     public void onVerHistorial() {
         try{
             FXMLLoader loader = new FXMLLoader(

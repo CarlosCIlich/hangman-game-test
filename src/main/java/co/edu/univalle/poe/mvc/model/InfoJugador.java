@@ -14,8 +14,6 @@ public class InfoJugador {
         this.errores = errores;
     }
 
-
-    // method to instanciate objects from file.
     public static InfoJugador desdeArchivo(String linea){
 
         String[] parametros = linea.split(",");
@@ -24,9 +22,9 @@ public class InfoJugador {
         }
 
         return new InfoJugador(
-                parametros[0],
-                parametros[1],
-                parametros[2],
+                parametros[0].trim(),
+                parametros[1].trim(),
+                parametros[2].trim(),
                 Integer.parseInt(parametros[3].trim())
         );
     }

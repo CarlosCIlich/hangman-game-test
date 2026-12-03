@@ -10,6 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Clase encargada de gestionar la lectura y escritura de los archivos del juego.
+ * Permite obtener palabras aleatorias desde palabras.txt, así como guardar y
+ * consultar el historial de partidas en historial.txt.
+ */
 public class GestorArchivos {
 
     private static final Path RUTA_ARCHIVO = Path.of("src", "main", "java", "co",
@@ -18,12 +23,16 @@ public class GestorArchivos {
     private static final Path RUTA_HISTORIAL = Path.of("src", "main", "java", "co",
             "edu", "univalle", "poe", "mvc", "model", "historial.txt");
 
-    Random random = new Random();
+    private Random random = new Random();
     private BufferedWriter writer;
     private BufferedReader reader;
     private EstadoArchivo estadoArchivo;
 
-    // Manejamos la excepcion en el controlador.
+    /**
+     * Metodo para leer el archivo palabras.txt y elegir una palabra al azar.
+     * @return Devuelve una palabra aleatoria tipo String.
+     * @throws IOException Si ocurre un error al leer el archivo.
+     */
     public String seleccionarPalabraAleatoria() throws IOException {
 
         // Creamos una lista para guardar las palabras del archivo.
@@ -42,7 +51,6 @@ public class GestorArchivos {
             estadoArchivo = EstadoArchivo.CARGADO_OK;
             // Este bloque se asegura de cerrar el reader siempre.
         } catch (IOException e){
-            // Does this really make sense?
             estadoArchivo = EstadoArchivo.CARGADO_ERROR;
             throw e;
         } finally {
@@ -61,6 +69,11 @@ public class GestorArchivos {
 
     }
 
+    /**
+     * Metodo para guardar el resultado de una partida al final del archivo historial.txt.
+     * @param infoJugador Objeto de tipo registro con los datos de la partida y jugador a guardar.
+     * @return Devuelve el estado de la operación (GUARDADO_OK o GUARDADO_ERROR).
+     */
     public EstadoArchivo guardarPuntaje(InfoJugador infoJugador) {
         // Verificar que el nombre del usuario no tenga ","
         String linea = infoJugador.toString();
@@ -122,14 +135,14 @@ public class GestorArchivos {
 
             estadoArchivo = EstadoArchivo.CARGADO_OK;
 
-        } catch (IOException e) {
+        } catch (IOException | IllegalArgumentException e) {
             estadoArchivo = EstadoArchivo.CARGADO_ERROR;
+            historial.clear();
         } finally {
             if (reader != null) {
                 try {
                     reader.close();
-                } catch (IOException | IllegalArgumentException e) {
-                    // temporal solution to catch errors.
+                } catch (IOException e) {
                     estadoArchivo = EstadoArchivo.CARGADO_ERROR;
                 } finally {
                     reader = null;
@@ -139,6 +152,10 @@ public class GestorArchivos {
         return historial;
     }
 
+    /**
+     * Metodo para consultar el estado de la última operación realizada con los archivos.
+     * @return Devuelve un valor de tipo EstadoArchivo.
+     */
     public EstadoArchivo getEstado() {
         return estadoArchivo;
     }

@@ -88,7 +88,7 @@ public class Partida {
     }
 
     public int contarOcurrencias(char letra) {
-        char objetivo = letra;
+        char objetivo = Character.toLowerCase(letra);
         int contador = 0;
         for (int i = 0; i < palabraSecreta.length(); i++) {
             if (palabraSecreta.charAt(i) == objetivo) {
