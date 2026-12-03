@@ -16,10 +16,11 @@ public class Jugador {
     public Jugador(String nombreJugador){
         if(
                 nombreJugador == null ||
-                nombreJugador.trim().isEmpty() ||
-                nombreJugador.contains(","))
+                nombreJugador.trim().isEmpty())
         {
-            throw new IllegalArgumentException("El nombre debe tener contenido y no incluir comas.");
+            throw new IllegalArgumentException("El nombre debe tener contenido.");
+        } else if (nombreJugador.contains(",")) {
+            throw new IllegalArgumentException("El nombre no debe incluir comas (,)");
         }
         this.nombreJugador = nombreJugador.trim();
     }
