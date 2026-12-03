@@ -31,8 +31,12 @@ El proyecto separa sus responsabilidades en tres componentes:
 - Java
 - JavaFX
 - FXML
-- Arquitectura MVC
 - Archivos de texto para almacenamiento de palabras e historial
+
+## Documentación
+
+El proyecto cuenta con documentación técnica generada mediante JavaDoc, disponible para consulta en la carpeta docs/javadoc.
+Para visualizarla, abre el archivo index.html ubicado en dicha carpeta desde un navegador web.
 
 ## Archivos de texto para persistencia:
 
