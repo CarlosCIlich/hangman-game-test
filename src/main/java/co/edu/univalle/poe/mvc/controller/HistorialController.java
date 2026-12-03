@@ -12,6 +12,11 @@ import javafx.scene.layout.Priority;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Controlador encargado de gestionar la vista del historial de partidas.
+ * Carga los registros almacenados y los muestra en la tabla del mas reciente
+ * al mas antiguo, o presenta un aviso si ocurre un error o no hay datos.
+ */
 public class HistorialController {
 
     @FXML
@@ -19,11 +24,19 @@ public class HistorialController {
 
     private final GestorArchivos gestorArchivos = new GestorArchivos();
 
+    /**
+     * Metodo de inicializacion invocado automaticamente por JavaFX al cargar la vista.
+     * Ejecuta la carga inicial del historial de partidas.
+     */
     @FXML
     private void initialize(){
         cargarHistorial();
     }
 
+    /**
+     * Metodo para leer los registros desde GestorArchivos y armar la tabla de historial.
+     * Muestra un mensaje informativo si falla la lectura o si todavia no existen registros.
+     */
     private void cargarHistorial(){
         List<InfoJugador> historial = gestorArchivos.leerHistorial();
         if (gestorArchivos.getEstado() == EstadoArchivo.CARGADO_ERROR) {
@@ -46,6 +59,12 @@ public class HistorialController {
         }
     }
 
+    /**
+     * Metodo para crear y añadir una celda con estilo en una posicion especifica de la tabla.
+     * @param texto Contenido de texto que se mostrara dentro de la celda.
+     * @param columna Indice de la columna donde se ubicara la celda.
+     * @param fila Indice de la fila donde se ubicara la celda.
+     */
     private void agregarCelda(String texto, int columna, int fila) {
         Label celda = new Label(texto);
         celda.setWrapText(true);
@@ -66,6 +85,10 @@ public class HistorialController {
         tablaHistorial.add(celda, columna, fila);
     }
 
+    /**
+     * Metodo para mostrar un mensaje informativo que ocupa todo el ancho de la tabla.
+     * @param texto Mensaje que se desplegara en la vista del historial.
+     */
     private void agregarMensaje(String texto) {
         Label mensaje = new Label(texto);
         mensaje.setWrapText(true);

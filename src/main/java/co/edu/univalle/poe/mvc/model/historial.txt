@@ -75,3 +75,5 @@ Carlos,naranja,Victoria,4
 Carlos,naranja,Victoria,2
 Carlos,manzana,Victoria,2
 Carlos,coco,Victoria,2
+Carlos,manzana,Victoria,1
+Carlos,coco,Victoria,3

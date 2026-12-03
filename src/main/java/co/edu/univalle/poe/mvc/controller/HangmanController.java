@@ -123,7 +123,7 @@ public class HangmanController {
 
     private void reproducirAnimacionFallo(int numeroFallo) {
         animandoFallo = true;
-        cargarVideo("/co/edu/univalle/poe/mvc/videos/convertidos/fallo" + numeroFallo + ".mp4", false, () -> {
+        cargarVideo("/co/edu/univalle/poe/mvc/videos/fallo" + numeroFallo + ".mp4", false, () -> {
             animandoFallo = false;
             reproducirLoopIdle(numeroFallo); // Al acabar fallo_.mp4, pasa a idle_.mp4
         });
@@ -132,7 +132,7 @@ public class HangmanController {
     }
 
     private void reproducirLoopIdle(int estado) {
-        cargarVideo("/co/edu/univalle/poe/mvc/videos/convertidos/idle" + estado + ".mp4", true, null);
+        cargarVideo("/co/edu/univalle/poe/mvc/videos/idle" + estado + ".mp4", true, null);
     }
 
     private void cargarVideo(String ruta, boolean enBucle, Runnable alTerminar) {
@@ -436,7 +436,7 @@ public class HangmanController {
         textFieldNombreJugador.setDisable(false);
         revelarPalabra();
         if (victoria) {
-            cargarVideo("/co/edu/univalle/poe/mvc/videos/convertidos/win.mp4", true, null);
+            cargarVideo("/co/edu/univalle/poe/mvc/videos/win.mp4", true, null);
 
             lblEstadoPalabra.setText("¡Felicitaciones, ganaste!");
             lblEstadoPalabra.setStyle("-fx-background-color: #D4EDDA; -fx-text-fill: #1E6B38; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 6 28 6 28; -fx-background-radius: 16;");
