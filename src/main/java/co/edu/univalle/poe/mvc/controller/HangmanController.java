@@ -32,6 +32,12 @@ import javafx.scene.media.MediaView;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+/**
+ * Controlador principal de la interfaz del juego del ahorcado.
+ * Coordina la interacción del usuario, el estado visual de las casillas,
+ * los mensajes informativos, las animaciones en video, la música de fondo
+ * y la comunicación con el modelo del juego.
+ */
 public class HangmanController {
 
     @FXML
@@ -88,6 +94,10 @@ public class HangmanController {
     private List<Label> casillas = new ArrayList<>();
     private Partida partida;
 
+    /**
+     * Metodo de inicialización invocado automáticamente por JavaFX al cargar la vista principal.
+     * Configura los elementos iniciales, registra el filtro de teclado e inicia la música y el video base.
+     */
     @FXML
     public void initialize() {
         Intentostext.setVisible(false);
@@ -113,6 +123,9 @@ public class HangmanController {
         reproducirLoopIdle(0);
     }
 
+    /**
+     * Metodo para reproducir la animación de fallo correspondiente al número actual de errores.
+     */
     public void dibujarSiguienteParte() {
         int errores = partida.getErrores();
         if (errores <= 6 && !animandoFallo) {
@@ -120,7 +133,10 @@ public class HangmanController {
         }
     }
 
-
+    /**
+     * Metodo para reproducir el video de fallo según el error cometido y pasar luego a su animación idle.
+     * @param numeroFallo Número de error actual que identifica el video a reproducir.
+     */
     private void reproducirAnimacionFallo(int numeroFallo) {
         animandoFallo = true;
         cargarVideo("/co/edu/univalle/poe/mvc/videos/fallo" + numeroFallo + ".mp4", false, () -> {
@@ -131,10 +147,21 @@ public class HangmanController {
 
     }
 
+    /**
+     * Metodo para reproducir en bucle el video de estado en espera correspondiente al avance de errores.
+     * @param estado Número de estado del ahorcado que identifica el video idle correspondiente.
+     */
     private void reproducirLoopIdle(int estado) {
         cargarVideo("/co/edu/univalle/poe/mvc/videos/idle" + estado + ".mp4", true, null);
     }
 
+    /**
+     * Metodo para cargar y reproducir un archivo de video en el MediaView de forma segura.
+     * Controla errores de reproducción, eventos desfasados y tiempos máximos de espera.
+     * @param ruta Ruta del recurso de video dentro del proyecto.
+     * @param enBucle Indica si el video debe reproducirse de forma indefinida.
+     * @param alTerminar Acción opcional que se ejecuta al finalizar o fallar la reproducción.
+     */
     private void cargarVideo(String ruta, boolean enBucle, Runnable alTerminar) {
         // Identificamos la solicitud de reproduccion (para ignorar eventos desfasados).
         int tokenActual = ++videoToken;
@@ -208,6 +235,9 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para detener, desvincular y liberar los recursos del reproductor de video actual.
+     */
     private void limpiarReproductor(){
         detenerTimeoutAnimacion();
         mediaAhorcado.setMediaPlayer(null);
@@ -222,6 +252,11 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para programar un temporizador de seguridad que desbloquea la animación si el video se detiene.
+     * @param tiempo Duración máxima de espera antes de ejecutar la acción.
+     * @param accion Acción a ejecutar cuando se cumpla el tiempo límite.
+     */
     private void programarTimeoutAnimacion(Duration tiempo, Runnable accion) {
         detenerTimeoutAnimacion();
         timeoutAnimacion = new PauseTransition(tiempo);
@@ -229,6 +264,9 @@ public class HangmanController {
         timeoutAnimacion.play();
     }
 
+    /**
+     * Metodo para detener y limpiar el temporizador de seguridad de la animación actual.
+     */
     private void detenerTimeoutAnimacion() {
         if (timeoutAnimacion != null) {
             timeoutAnimacion.stop();
@@ -236,6 +274,9 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para abrir la ventana de ayuda con las instrucciones del juego.
+     */
     @FXML
     private void onAbrirAyuda(){
         try {
@@ -253,6 +294,9 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para cargar y reproducir en bucle la música de fondo vinculada al control de volumen.
+     */
     private void iniciarMusicaFondo() {
         URL recurso = getClass().getResource("/co/edu/univalle/poe/mvc/music/backgroundmusic.mp3");
         if (recurso != null) {
@@ -268,6 +312,9 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para validar el nombre del jugador, seleccionar una palabra aleatoria e iniciar una nueva partida.
+     */
     @FXML
     public void onNuevaPartida() {
         String nombre = textFieldNombreJugador.getText();
@@ -304,6 +351,9 @@ public class HangmanController {
 
     }
 
+    /**
+     * Metodo para abrir la ventana que muestra el historial de partidas guardadas.
+     */
     @FXML
     public void onVerHistorial() {
         try{
@@ -323,6 +373,10 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para generar dinámicamente las casillas vacías correspondientes a la palabra secreta.
+     * @param longitud Cantidad de letras de la palabra secreta.
+     */
     private void construirCasillas(int longitud){
         hboxCasillasLetras.getChildren().clear();
         casillas.clear();
@@ -336,6 +390,11 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para mostrar un mensaje informativo en la interfaz con un color específico.
+     * @param mensaje Texto que se mostrará al usuario.
+     * @param color Color del texto en formato hexadecimal CSS.
+     */
     private void mostrarMensaje(String mensaje, String color) {
         lblMensajeAyuda.setStyle("-fx-font-size: 18px;" + "-fx-text-fill: " + color + ";");
         lblMensajeAyuda.setText(mensaje);
@@ -343,11 +402,18 @@ public class HangmanController {
         lblMensajeAyuda.setVisible(true);
     }
 
+    /**
+     * Metodo para ocultar el mensaje informativo de la interfaz y liberar su espacio visual.
+     */
     private void ocultarMensaje() {
         lblMensajeAyuda.setVisible(false);
         lblMensajeAyuda.setManaged(false);
     }
 
+    /**
+     * Metodo para capturar y procesar las teclas presionadas por el jugador durante una partida activa.
+     * @param event Evento de teclado capturado en la escena principal.
+     */
     private void manejarTecla(KeyEvent event) {
         // Permitir al usuario escribir el nombre sin gastar intentos.
         if (textFieldNombreJugador.isFocused()) {
@@ -408,6 +474,9 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para actualizar las casillas de la interfaz con las letras descubiertas hasta el momento.
+     */
     private void actualizarProgreso() {
         String progreso = partida.getProgresoString();
 
@@ -422,6 +491,9 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para mostrar todas las letras de la palabra secreta en las casillas al terminar la partida.
+     */
     private void revelarPalabra(){
         String palabra = partida.getPalabraSecreta();
 
@@ -432,6 +504,10 @@ public class HangmanController {
         }
     }
 
+    /**
+     * Metodo para gestionar el cierre de la partida, actualizar los estilos finales y guardar el registro.
+     * @param victoria Indica si el jugador ganó (true) o perdió (false) la partida.
+     */
     private void finalizarPartida(boolean victoria){
         textFieldNombreJugador.setDisable(false);
         revelarPalabra();
@@ -468,6 +544,10 @@ public class HangmanController {
 
     }
 
+    /**
+     * Mwtodo para actualizar los colores del indicador de intentos según la cantidad de intentos restantes.
+     * @param restantes Número de intentos que aún le quedan al jugador.
+     */
     private void actualizarColorIntentos(int restantes) {
         String colores;
         if (restantes >= 6) {
